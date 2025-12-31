@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chat-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"  # Changed to 5433 to avoid conflict with Windows PostgreSQL
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chat_assistant_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chat-network
+
+  # Có thể uncomment để chạy pgAdmin (UI quản lý database)
+  # pgadmin:
+  #   image: dpage/pgadmin4:latest
+  #   container_name: chat-pgadmin
+  #   restart: unless-stopped
+  #   ports:
+  #     - "5050:80"
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: admin@chat.com
+  #     PGADMIN_DEFAULT_PASSWORD: admin123
+  #   networks:
+  #     - chat-network
+  #   depends_on:
+  #     - postgres
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  chat-network:
+    driver: bridge

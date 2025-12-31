@@ -1,0 +1,29 @@
+{
+  "name": "ai-service",
+  "version": "1.0.0",
+  "description": "AI Chatbot Service for Sales, Marketing & Customer Support",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "ai",
+    "chatbot",
+    "sales",
+    "customer-support"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cloudinary": "^2.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.16.3"
+  }
+}
